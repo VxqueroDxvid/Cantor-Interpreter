@@ -1,0 +1,36 @@
+main eq
+extended
+
+import signe
+
+define swap
+    [Intercanvia una parella <x.y> per <y.x>]
+    pair snd fst
+
+define diff_xy
+    [max(0, x-y)]
+    comp diff id
+
+define diff_yx
+    [max(0, y-x)]
+    comp diff swap
+
+define gt
+    [x > y]
+    comp signe diff_xy
+
+define lt
+    [x < y]
+    comp signe diff_yx
+
+define sum_diffs
+    [diff(x,y) + diff(y,x)]
+    compair add diff_xy diff_yx
+
+define neq
+    [x != y]
+    comp signe sum_diffs
+
+define eq
+    [x == y]
+    compair diff k_1 neq

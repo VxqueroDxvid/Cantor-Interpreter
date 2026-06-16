@@ -1,0 +1,17 @@
+# max_min.cantor
+# max(x,y) = x + max(0, y-x) = add(<x. diff_yx(x,y)>)
+# min(x,y) = x - max(0, x-y) = diff(<x. diff_xy(x,y)>)
+# Nota: diff_xy i diff_yx ja estan definits a relacionals
+# Aquest fitxer defineix les dues funcions; main apunta a max.
+# Per provar min: echo "x y" | python3 cantor.py min.cantor
+main max
+extended
+import relacionals
+
+define max
+    [Maxim de x i y]
+    compair add fst diff_yx
+
+define min
+    [Minim de x i y]
+    compair diff fst diff_xy

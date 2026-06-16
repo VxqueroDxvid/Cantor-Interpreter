@@ -1,0 +1,23 @@
+# even.cantor
+# even(x) = 1 si x es parell, 0 si es senar
+# Estrategia: even(x) = not(mod(<x.2>))
+main even
+extended
+import mod
+import booleans
+
+define k_2
+    [Constant 2]
+    compair add k_1 k_1
+
+define pair_x_2
+    [Aparella x amb 2: <x.2>]
+    pair id k_2
+
+define mod2
+    [x mod 2]
+    comp mod pair_x_2
+
+define even
+    [1 si x es parell, 0 si es senar]
+    comp not mod2

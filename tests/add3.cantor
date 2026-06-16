@@ -1,0 +1,18 @@
+main add3
+extended
+
+define third
+    [3er element d'una sequencia de 3 elements]
+    comp snd snd
+
+define second
+    [2on element d'una sequencia de 3 elements]
+    comp fst snd
+
+define add23
+    [2on + 3er]
+    compair add second third
+
+define add3
+    [Suma de sequencia de tres elements]
+    compair add fst add23

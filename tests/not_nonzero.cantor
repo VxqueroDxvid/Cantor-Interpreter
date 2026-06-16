@@ -1,0 +1,4 @@
+# not_nonzero.cantor: not d'un valor >1 ha de retornar 0 (tractat com true)
+main not
+extended
+import booleans

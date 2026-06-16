@@ -1,0 +1,3 @@
+# diff.cantor
+# diff(<x.y>) = max(0, x-y)
+main diff

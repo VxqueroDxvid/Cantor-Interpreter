@@ -1,0 +1,16 @@
+main and
+extended
+
+import signe
+
+define and
+    [Boolean and]
+    comp signe mul
+
+define or
+    [Boolean or]
+    comp signe add
+
+define not
+    [Boolean not]
+    compair diff k_1 id

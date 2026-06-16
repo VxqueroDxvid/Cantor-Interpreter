@@ -1,0 +1,28 @@
+# cond.cantor
+# cond p a b (x) = if p(x) then a(x) else b(x)
+# Implementacio: a(x)*signe(p(x)) + b(x)*(1 - signe(p(x)))
+# Exemple d'us: max2 = cond gt fst snd aplicat a <x.y>
+main max2
+extended
+import signe
+import relacionals
+
+define sp
+    [signe(gt(<x.y>)): 1 si x>y, 0 altrament]
+    comp signe gt
+
+define not_sp
+    [1 - signe(gt(<x.y>))]
+    compair diff k_1 sp
+
+define branch_a
+    [fst * signe(gt): x si x>y, 0 altrament]
+    compair mul fst sp
+
+define branch_b
+    [snd * not(signe(gt)): y si x<=y, 0 altrament]
+    compair mul snd not_sp
+
+define max2
+    [Maxim de x i y usant cond]
+    compair add branch_a branch_b

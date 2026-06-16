@@ -1,0 +1,9 @@
+# min.cantor
+# min(x,y) = x - max(0, x-y)
+main min
+extended
+import relacionals
+
+define min
+    [Minim de x i y]
+    compair diff fst diff_xy

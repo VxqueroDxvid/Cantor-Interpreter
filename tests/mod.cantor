@@ -1,0 +1,14 @@
+# mod.cantor
+# mod(x, y) = x - y * div(x, y)
+# Input: <x.y>
+main mod
+extended
+import div
+
+define yq
+    [y * div(x,y) a <x.y>]
+    compair mul snd div
+
+define mod
+    [Residu de la divisio entera de x entre y]
+    compair diff fst yq

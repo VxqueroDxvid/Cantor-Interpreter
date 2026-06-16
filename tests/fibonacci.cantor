@@ -1,0 +1,43 @@
+# fibonacci.cantor
+# fib(0)=0, fib(1)=1, fib(n)=fib(n-1)+fib(n-2) per n>=2
+# Usem primrec amb:
+#   is_base(n) = signe(diff(2,n))  -- cert per n=0 i n=1
+#   base_case  = id                -- fib(0)=0, fib(1)=1
+#   step(<i.seq>) = fib(i-1)+fib(i-2)
+#     fib(i-1) = fst(snd(<i.seq>))
+#     fib(i-2) = fst(snd(snd(<i.seq>)))
+main fibonacci
+extended
+import signe
+
+define k_2
+    [Constant 2]
+    compair add k_1 k_1
+
+define diff2
+    [max(0, 2-n)]
+    compair diff k_2 id
+
+define is_base
+    [Cert per n=0 i n=1]
+    comp signe diff2
+
+define fib_prev1
+    [fib(i-1): primer element de la sequencia]
+    comp fst snd
+
+define snd_snd
+    [snd(snd(x))]
+    comp snd snd
+
+define fib_prev2
+    [fib(i-2): segon element de la sequencia]
+    comp fst snd_snd
+
+define step
+    [fib(i-1) + fib(i-2)]
+    compair add fib_prev1 fib_prev2
+
+define fibonacci
+    [n-essim nombre de Fibonacci]
+    primrec is_base id step

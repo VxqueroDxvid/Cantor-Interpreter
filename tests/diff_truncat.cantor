@@ -1,0 +1,2 @@
+# diff_truncat.cantor: diff(x,y) quan x<y retorna 0, no negatiu
+main diff

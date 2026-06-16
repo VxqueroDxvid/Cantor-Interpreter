@@ -1,0 +1,5 @@
+main f
+
+define f
+    [con compair]
+    compair k-1 k-1
